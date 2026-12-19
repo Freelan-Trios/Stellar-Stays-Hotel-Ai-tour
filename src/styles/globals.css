@@ -125,3 +125,14 @@ h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
 .antenna-glow { animation: antenna-glow 1.6s ease-in-out infinite; }
 @keyframes antenna-glow { 50% { opacity: 0.35; } }
 @keyframes hud-wave { 0%, 100% { height: 3px; } 50% { height: 14px; } }
+
+/* tilt cards (also driven by the tour's forced hover) */
+.tilt-card {
+  --rx: 0deg; --ry: 0deg; --ty: 0px;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty));
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s;
+  will-change: transform;
+}
+.tilt-card.tour-hover { --rx: 4deg; --ry: -6deg; --ty: -6px; box-shadow: 0 30px 60px rgba(34, 211, 238, 0.25); }
+.tilt-card:hover { box-shadow: 0 30px 60px rgba(34, 211, 238, 0.2); }
+.motion-reduce .tilt-card { transform: none; }
