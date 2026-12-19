@@ -5,8 +5,8 @@ import type { Cue } from './types';
 const text = "Looking for something specific? Let's narrow things down to the Observatory ring.";
 const obs = text.indexOf('Observatory');
 let eng: FakeEngine;
-let onCue: ReturnType<typeof vi.fn>;
-let onDone: ReturnType<typeof vi.fn>;
+let onCue: ReturnType<typeof vi.fn<(cue: Cue, index: number) => void>>;
+let onDone: ReturnType<typeof vi.fn<() => void>>;
 
 function mk(o: Partial<NarrationOpts> & { cues: Cue[] }) {
   return createNarration({ text, rate: 1, voiceOn: true, engine: eng, onCue, onWord: () => {}, onDone, ...o });
@@ -15,8 +15,8 @@ function mk(o: Partial<NarrationOpts> & { cues: Cue[] }) {
 beforeEach(() => {
   vi.useFakeTimers();
   eng = new FakeEngine();
-  onCue = vi.fn();
-  onDone = vi.fn();
+  onCue = vi.fn<(cue: Cue, index: number) => void>();
+  onDone = vi.fn<() => void>();
 });
 afterEach(() => vi.useRealTimers());
 
@@ -48,8 +48,8 @@ it('repeated word cues match successive occurrences', () => {
 
 it('missing word fires at end, before onDone', () => {
   const order: string[] = [];
-  onCue.mockImplementation(() => order.push('cue'));
-  onDone.mockImplementation(() => order.push('done'));
+  onCue.mockImplementation(() => { order.push('cue'); });
+  onDone.mockImplementation(() => { order.push('done'); });
   const n = mk({ cues: [{ at: { word: 'Zebra' }, do: 'click' }] });
   n.start();
   eng.emitStart();
