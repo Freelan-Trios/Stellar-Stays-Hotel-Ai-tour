@@ -1,0 +1,171 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/600.css';
+@import '@fontsource/space-grotesk/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='dark'] {
+  --bg: #05061a;
+  --bg2: #0b0f2e;
+  --text: #e9ecff;
+  --muted: #9aa3d6;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(14, 18, 48, 0.78);
+  --glass-b: rgba(255, 255, 255, 0.14);
+  --glass-hi: rgba(255, 255, 255, 0.22);
+  --card: rgba(18, 22, 58, 0.72);
+  --shade: rgba(3, 4, 18, 0.74);
+  --violet: #8b5cf6;
+  --cyan: #22d3ee;
+  --amber: #f59e0b;
+  --emerald: #10b981;
+  --pink: #f472b6;
+  --nebula-a: rgba(139, 92, 246, 0.35);
+  --nebula-b: rgba(34, 211, 238, 0.22);
+  --stars: 0.7;
+  color-scheme: dark;
+}
+[data-theme='light'] {
+  --bg: #eef1fb;
+  --bg2: #dfe6fb;
+  --text: #141838;
+  --muted: #5b6391;
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.86);
+  --glass-b: rgba(20, 24, 70, 0.12);
+  --glass-hi: rgba(255, 255, 255, 0.9);
+  --card: rgba(255, 255, 255, 0.75);
+  --shade: rgba(20, 24, 60, 0.45);
+  --nebula-a: rgba(167, 139, 250, 0.35);
+  --nebula-b: rgba(103, 232, 249, 0.35);
+  --stars: 0;
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  transition: background-color 0.4s, color 0.4s;
+}
+body { min-height: 100vh; overflow-x: hidden; }
+h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+.space-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, var(--nebula-a), transparent 60%),
+    radial-gradient(900px 500px at 0% 110%, var(--nebula-b), transparent 60%),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+}
+.stars {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--stars); transition: opacity 0.4s;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 40% 80%, #fff, transparent), radial-gradient(1px 1px at 85% 60%, #fff, transparent),
+    radial-gradient(1px 1px at 10% 70%, #fff, transparent), radial-gradient(1.5px 1.5px at 55% 45%, #fff, transparent),
+    radial-gradient(1px 1px at 92% 88%, #fff, transparent), radial-gradient(1px 1px at 30% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 63% 72%, #fff, transparent), radial-gradient(1px 1px at 5% 40%, #fff, transparent);
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 10px 40px rgba(0, 0, 0, 0.22);
+}
+.glass-strong {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-b);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 18px 60px rgba(0, 0, 0, 0.35);
+}
+.grad-btn {
+  background: linear-gradient(135deg, #7c3aed, #22d3ee);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.45);
+}
+.grad-text { background: linear-gradient(90deg, #c4b5fd, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-theme='light'] .grad-text { background: linear-gradient(90deg, #6d28d9, #0891b2); -webkit-background-clip: text; background-clip: text; }
+
+.chip-on {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.92), rgba(34, 211, 238, 0.85));
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(139, 92, 246, 0.45);
+}
+
+/* forced hover used by tour demo actions */
+.tour-hover { z-index: 1; }
+
+/* tour spotlight blocks page interaction */
+.tour-blocker { position: fixed; inset: 0; z-index: 0; }
+
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+.motion-off *, .motion-off *::before, .motion-off *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--glass-b); border-radius: 8px; }
+
+/* guide character */
+.guide-breathe { animation: guide-breathe 3.6s ease-in-out infinite; transform-box: view-box; transform-origin: 120px 420px; }
+@keyframes guide-breathe { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-3px) scaleY(1.008); } }
+.antenna-glow { animation: antenna-glow 1.6s ease-in-out infinite; }
+@keyframes antenna-glow { 50% { opacity: 0.35; } }
+@keyframes hud-wave { 0%, 100% { height: 3px; } 50% { height: 14px; } }
+
+/* tilt cards (also driven by the tour's forced hover) */
+.tilt-card {
+  --rx: 0deg; --ry: 0deg; --ty: 0px;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty));
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s;
+  will-change: transform;
+}
+.tilt-card.tour-hover { --rx: 4deg; --ry: -6deg; --ty: -6px; box-shadow: 0 30px 60px rgba(34, 211, 238, 0.25); }
+.tilt-card:hover { box-shadow: 0 30px 60px rgba(34, 211, 238, 0.2); }
+.motion-reduce .tilt-card { transform: none; }
+.kpi-tile.tour-hover .kpi-tip, .chart-bar.tour-hover .bar-tip { opacity: 1; }
+.kpi-tile.tour-hover { box-shadow: 0 0 0 1px var(--cyan), 0 20px 50px rgba(34, 211, 238, 0.2); }
+.cta-btn.tour-hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 40px rgba(124, 58, 237, 0.65); }
+.hero-canvas { -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+
+/* studio prism command bar */
+.prism-bar::before {
+  content: ''; position: absolute; left: 14px; right: 14px; top: 0; height: 2px; border-radius: 2px; pointer-events: none;
+  background: conic-gradient(from 90deg at 50% 50%, var(--accent), #22d3ee, #f472b6, #f59e0b, var(--accent));
+  filter: saturate(1.3); opacity: 0.95; transition: background 0.5s;
+}
+.prism-bar::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%);
+  transition: background 0.5s;
+}
+
+/* studio showroom */
+.stage-beam {
+  background: conic-gradient(from 180deg at 50% 0%, transparent 160deg, color-mix(in srgb, var(--accent) 22%, transparent) 175deg,
+    color-mix(in srgb, var(--accent) 34%, transparent) 180deg, color-mix(in srgb, var(--accent) 22%, transparent) 185deg, transparent 200deg);
+  filter: blur(2px); transition: background 0.5s;
+}
+.pedestal-top {
+  position: absolute; inset: 0 0 30px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent) 45%, white), color-mix(in srgb, var(--accent) 55%, transparent) 40%, rgba(30, 27, 75, 0.92) 72%);
+  box-shadow: 0 0 60px color-mix(in srgb, var(--accent) 80%, transparent), inset 0 -6px 20px rgba(0, 0, 0, 0.4);
+  transition: background 0.5s, box-shadow 0.5s;
+}
+.pedestal-side { position: absolute; left: 0; right: 0; top: 30px; height: 50px; z-index: -1; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: linear-gradient(180deg, #2e1065, #0b0a24); }
+.pedestal-ring { position: absolute; inset: -20px -50px 8px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+[data-theme='light'] .pedestal-side { background: linear-gradient(180deg, #c7d2fe, #e0e7ff); }
+[data-theme='light'] .pedestal-top { background: radial-gradient(ellipse at 50% 40%, #fff, color-mix(in srgb, var(--accent) 45%, white) 45%, #c7d2fe 75%); }
