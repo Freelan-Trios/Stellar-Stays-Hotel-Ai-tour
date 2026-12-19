@@ -1,4 +1,4 @@
-import { guessVoiceGender, listVoices, pitchFor, voicesForAvatar } from './speech';
+import { guessVoiceGender, listVoices, pitchFor, voicesForAvatar, webSpeechEngine } from './speech';
 
 it('guessVoiceGender', () => {
   expect(guessVoiceGender({ name: 'Google UK English Female' })).toBe('female');
@@ -38,4 +38,19 @@ it('voicesForAvatar(robot) returns all; female filters, English first', () => {
 it('pitchFor', () => {
   expect(pitchFor('robot')).toBe(0.8);
   expect(pitchFor('female')).toBe(1);
+});
+
+it('engine un-pauses the synth on cancel and before speaking (Chrome keeps paused across cancel)', () => {
+  const calls: string[] = [];
+  const synth = { cancel: () => calls.push('cancel'), resume: () => calls.push('resume'), pause: () => calls.push('pause'), speak: () => calls.push('speak'), getVoices: () => [] };
+  vi.stubGlobal('speechSynthesis', synth);
+  vi.stubGlobal('SpeechSynthesisUtterance', class { text: string; constructor(t: string) { this.text = t; } });
+  const e = webSpeechEngine();
+  e.pause();
+  e.cancel();
+  expect(calls.slice(-2)).toEqual(['cancel', 'resume']);
+  calls.length = 0;
+  e.speak('hi', { rate: 1, onStart() {}, onBoundary() {}, onEnd() {} });
+  expect(calls).toEqual(['cancel', 'resume', 'speak']);
+  vi.unstubAllGlobals();
 });

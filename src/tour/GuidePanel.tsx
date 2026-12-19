@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, type KeyboardEvent } from 'react';
+import { forwardRef, useCallback, useEffect, useRef, type KeyboardEvent } from 'react';
 import type { Playback } from './types';
 import { RATE_MAX, RATE_MIN } from './types';
 
@@ -22,6 +22,10 @@ const btn = 'grid h-[34px] min-w-[34px] place-items-center whitespace-nowrap rou
 export const GuidePanel = forwardRef<HTMLDivElement, GuidePanelProps>(function GuidePanel(p, ref) {
   const nextRef = useRef<HTMLButtonElement>(null);
   const boxRef = useRef<HTMLDivElement | null>(null);
+  const setBox = useCallback((el: HTMLDivElement | null) => {
+    boxRef.current = el;
+    if (typeof ref === 'function') ref(el); else if (ref) ref.current = el;
+  }, [ref]);
   useEffect(() => { nextRef.current?.focus({ preventScroll: true }); }, [p.index]);
   const [said, rest] = spokenSplit(p.script, p.spokenChar);
   const rates = [0.75, 1, 1.25, 1.5].filter((r) => r >= RATE_MIN && r <= RATE_MAX);
@@ -39,7 +43,7 @@ export const GuidePanel = forwardRef<HTMLDivElement, GuidePanelProps>(function G
 
   return (
     <div
-      ref={(el) => { boxRef.current = el; if (typeof ref === 'function') ref(el); else if (ref) ref.current = el; }}
+      ref={setBox}
       role="dialog"
       aria-label={`Guided tour: ${p.title}`}
       onKeyDown={trap}

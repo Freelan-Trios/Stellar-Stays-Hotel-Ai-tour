@@ -17,6 +17,8 @@ export interface ActionCtx {
   scrollTo(el: Element): Promise<void>;
   setRoomYaw(rad: number): void;
   typeCharMs?: number;
+  /** False once the step run has ended; long actions stop early. */
+  isLive?(): boolean;
 }
 
 type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
@@ -89,6 +91,7 @@ export async function executeCue(cue: Cue, ctx: ActionCtx): Promise<void> {
       const text = cue.value ?? '';
       for (let i = 1; i <= text.length; i++) {
         await sleep(ctx.typeCharMs ?? 35);
+        if (ctx.isLive && !ctx.isLive()) return;
         setNativeValue(el, text.slice(0, i));
       }
       return;
@@ -102,4 +105,13 @@ export async function executeCue(cue: Cue, ctx: ActionCtx): Promise<void> {
       return;
     }
   }
+}
+
+/** Closes open dialogs (drawers) that would cover a target outside them, e.g. after Prev. */
+export function closeCoveringDialogs(doc: Document, target: Element): void {
+  doc.querySelectorAll<HTMLElement>('[role="dialog"][data-tour]').forEach((d) => {
+    if (d === target || d.contains(target)) return;
+    const id = d.getAttribute('data-tour');
+    (doc.querySelector(`[data-tour-close="${id}"]`) as HTMLElement | null)?.click();
+  });
 }

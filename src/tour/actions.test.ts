@@ -1,4 +1,4 @@
-import { executeCue, UndoStack, type ActionCtx } from './actions';
+import { closeCoveringDialogs, executeCue, UndoStack, type ActionCtx } from './actions';
 import type { Cue } from './types';
 
 const c = (x: Partial<Cue> & Pick<Cue, 'do'>): Cue => ({ at: { fraction: 0 }, ...x });
@@ -96,4 +96,37 @@ it('undoAll runs in LIFO order and continues after an error', () => {
   expect(order).toEqual([3, 1]);
   u.undoAll();
   expect(order).toEqual([3, 1]);
+});
+
+it('type stops when the run is no longer live, so exit-undo sticks', async () => {
+  vi.useFakeTimers();
+  document.body.innerHTML = '<input id="f" value="orig">';
+  const el = document.getElementById('f') as HTMLInputElement;
+  let live = true;
+  const undo = new UndoStack();
+  const p = executeCue({ at: { fraction: 0 }, do: 'type', selector: '#f', value: 'Commander' }, {
+    doc: document, undo, scrollTo: async () => {}, setRoomYaw: () => {}, typeCharMs: 10, isLive: () => live,
+  });
+  await vi.advanceTimersByTimeAsync(25);
+  live = false;
+  undo.undoAll();
+  await vi.advanceTimersByTimeAsync(200);
+  await p;
+  expect(el.value).toBe('orig');
+  vi.useRealTimers();
+});
+
+it('closeCoveringDialogs closes an open dialog that does not contain the target', () => {
+  document.body.innerHTML = `
+    <div data-tour="room-grid"></div>
+    <div role="dialog" data-tour="room-drawer"><button data-tour-close="room-drawer"></button><p data-tour="inner"></p></div>`;
+  const close = document.querySelector('[data-tour-close]') as HTMLButtonElement;
+  const spy = vi.fn();
+  close.addEventListener('click', spy);
+  closeCoveringDialogs(document, document.querySelector('[data-tour="inner"]')!);
+  expect(spy).not.toHaveBeenCalled();
+  closeCoveringDialogs(document, document.querySelector('[data-tour="room-drawer"]')!);
+  expect(spy).not.toHaveBeenCalled();
+  closeCoveringDialogs(document, document.querySelector('[data-tour="room-grid"]')!);
+  expect(spy).toHaveBeenCalledTimes(1);
 });

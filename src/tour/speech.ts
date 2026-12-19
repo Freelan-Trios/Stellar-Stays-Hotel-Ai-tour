@@ -21,6 +21,7 @@ export function webSpeechEngine(): SpeechEngine {
     speak(text, o) {
       if (!supported || !s) return;
       s.cancel();
+      s.resume(); // Chrome/Safari keep `paused` across cancel(); a paused synth never starts the next utterance.
       const u = new SpeechSynthesisUtterance(text);
       u.rate = o.rate;
       u.pitch = o.pitch ?? 1;
@@ -41,7 +42,7 @@ export function webSpeechEngine(): SpeechEngine {
     },
     pause() { s?.pause(); },
     resume() { s?.resume(); },
-    cancel() { current = null; s?.cancel(); },
+    cancel() { current = null; s?.cancel(); s?.resume(); },
   };
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
@@ -7,7 +7,8 @@ import { useTourConfig } from './configStore';
 import { computePlacement, type Rect } from './placement';
 import { createNarration, type Narration } from './cueScheduler';
 import { pitchFor, webSpeechEngine } from './speech';
-import { executeCue, UndoStack } from './actions';
+import { closeCoveringDialogs, executeCue, UndoStack } from './actions';
+import { useMeasuredBox } from './useMeasuredBox';
 import { waitForSettle } from './settle';
 import { scrollToElement } from '../lib/lenis';
 import { useMotionPref } from '../lib/motion';
@@ -42,14 +43,13 @@ export function TourController() {
   const [targetRect, setTargetRect] = useState<Rect | null>(null);
   const [spokenChar, setSpokenChar] = useState(0);
   const [done, setDone] = useState(false);
-  const [box, setBox] = useState({ width: 440, height: 260 });
+  const [boxRef, box] = useMeasuredBox({ width: 440, height: 260 });
   const [viewport, setViewport] = useState({ width: window.innerWidth, height: window.innerHeight });
 
   const narration = useRef<Narration | null>(null);
   const undo = useRef(new UndoStack());
   const advanceTimer = useRef<ReturnType<typeof setTimeout>>();
   const targetEl = useRef<Element | null>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
 
   const step = rt.active ? rt.steps[rt.index] : undefined;
   const page = rt.route ? config.pages[rt.route] : undefined;
@@ -92,6 +92,7 @@ export function TourController() {
     (async () => {
       const el = document.querySelector(targetSelector(step.target));
       if (!el) { useTourRuntime.getState().next(); return; }
+      closeCoveringDialogs(document, el);
       targetEl.current = el;
       await scrollToElement(el);
       if (!isCurrent()) return;
@@ -107,6 +108,7 @@ export function TourController() {
         undo: undo.current,
         scrollTo: (e: Element) => scrollToElement(e),
         setRoomYaw: (r: number) => useSceneControl.getState().setRoomYaw(r),
+        isLive: isCurrent,
       };
       const n = createNarration({
         text: step.script,
@@ -171,20 +173,6 @@ export function TourController() {
     id = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(id);
   }, [rt.active, viewport.width, viewport.height]);
-
-  // Measure panel / HUD so placement keeps it clear of the target.
-  useLayoutEffect(() => {
-    const el = boxRef.current;
-    if (!el) return;
-    const measure = () => {
-      const r = el.getBoundingClientRect();
-      setBox((b) => (Math.abs(b.width - r.width) < 1 && Math.abs(b.height - r.height) < 1 ? b : { width: r.width, height: r.height }));
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [rt.active, panelVisible, rt.index]);
 
   // Keyboard controls.
   useEffect(() => {
