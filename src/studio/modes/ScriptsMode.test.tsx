@@ -14,7 +14,7 @@ beforeEach(() => act(() => useTourConfig.getState().resetToDefaults()));
 it('editing a script updates draft and shows unsaved indicator', async () => {
   render(<ScriptsMode />);
   await userEvent.click(screen.getByRole('button', { name: /^rooms$/i }));
-  await userEvent.click(screen.getByRole('button', { name: /^edit filters/i }));
+  await userEvent.click(screen.getByRole('button', { name: /^edit filter by ring/i }));
   const ta = screen.getByRole('textbox', { name: /script/i });
   await userEvent.clear(ta);
   await userEvent.type(ta, 'Brand new words.');
@@ -44,7 +44,7 @@ it('import of a valid file replaces the draft', async () => {
 it('toggling a section off sets enabled=false in draft', async () => {
   render(<ScriptsMode />);
   await userEvent.click(screen.getByRole('button', { name: /^rooms$/i }));
-  await userEvent.click(screen.getByRole('switch', { name: /enable section filters/i }));
+  await userEvent.click(screen.getByRole('switch', { name: /enable section filter by ring/i }));
   expect(useTourConfig.getState().draft.pages['/rooms'].steps.find((s) => s.id === 'filter-chips')!.enabled).toBe(false);
 });
 
