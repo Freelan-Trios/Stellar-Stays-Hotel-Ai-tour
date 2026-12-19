@@ -118,3 +118,9 @@ h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb { background: var(--glass-b); border-radius: 8px; }
+
+/* guide character */
+.guide-breathe { animation: guide-breathe 3.6s ease-in-out infinite; transform-box: view-box; transform-origin: 120px 420px; }
+@keyframes guide-breathe { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-3px) scaleY(1.008); } }
+.antenna-glow { animation: antenna-glow 1.6s ease-in-out infinite; }
+@keyframes antenna-glow { 50% { opacity: 0.35; } }
