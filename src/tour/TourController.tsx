@@ -206,7 +206,7 @@ export function TourController() {
 
   const spring = motionEnabled ? { type: 'spring' as const, stiffness: 140, damping: 22 } : { duration: 0 };
   const pb = config.playback;
-  const kicker = `${PAGE_LABELS[rt.route ?? ''] ?? 'Tour'} · ${rt.index + 1} of ${rt.steps.length}`;
+  const kicker = PAGE_LABELS[rt.route ?? ''] ?? 'Tour';
   const restartWith = (p: Partial<typeof pb>) => { setPlayback(p); useTourRuntime.getState().restartStep(); };
 
   return createPortal(
@@ -247,6 +247,7 @@ export function TourController() {
               <GuidePanel
                 ref={boxRef}
                 kicker={kicker}
+                guideName={config.guide.name}
                 title={step.title}
                 script={step.script}
                 spokenChar={spokenChar}
