@@ -18,25 +18,27 @@ export default function Home() {
   const featured = [ROOMS[0], ROOMS[5], ROOMS[10]];
   return (
     <div>
-      <section data-tour="hero" className="home-hero relative mx-auto grid min-h-[calc(100vh-90px)] w-[min(1240px,calc(100%-28px))] items-center lg:grid-cols-[1.05fr_1fr]">
-        <div className="relative z-10 py-16">
-          <span className="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/15 px-3 py-1 text-xs text-cyan-600 dark:text-cyan-300">Now docking · Season 2087</span>
-          <h1 className="mt-5 text-[clamp(48px,7vw,84px)] font-bold leading-[.95] tracking-[-.04em]">
-            Sleep<br />above the<br /><span className="grad-text">atmosphere.</span>
-          </h1>
-          <p className="my-7 max-w-[470px] text-lg leading-relaxed text-[var(--muted)]">
-            Orbital suites with floor-to-ceiling Earth views, zero-G spas and a sunrise every 90 minutes.
-          </p>
-          <div className="flex gap-3">
-            <Link to="/rooms" className="grad-btn flex h-[52px] items-center rounded-2xl px-6 font-semibold">Explore suites →</Link>
-            <Link to="/bookings" className="glass flex h-[52px] items-center rounded-2xl px-6 font-semibold">Plan a stay</Link>
-          </div>
-          <div className="mt-14 text-xs uppercase tracking-[.2em] text-[var(--muted)]">↓ Scroll to approach the station</div>
-        </div>
-        <div className="pointer-events-none absolute inset-0 lg:pointer-events-auto lg:relative lg:h-[640px]">
+      <section data-tour="hero" className="home-hero relative overflow-hidden">
+        <div className="hero-canvas pointer-events-none absolute inset-0 lg:pointer-events-auto">
           <Suspense fallback={null}>
             <StationScene />
           </Suspense>
+        </div>
+        <div className="relative mx-auto flex min-h-[calc(100vh-90px)] w-[min(1240px,calc(100%-28px))] items-center">
+          <div className="relative z-10 max-w-[560px] py-16">
+            <span className="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/15 px-3 py-1 text-xs text-cyan-600 dark:text-cyan-300">Now docking · Season 2087</span>
+            <h1 className="mt-5 text-[clamp(48px,7vw,84px)] font-bold leading-[.95] tracking-[-.04em]">
+              Sleep<br />above the<br /><span className="grad-text">atmosphere.</span>
+            </h1>
+            <p className="my-7 max-w-[470px] text-lg leading-relaxed text-[var(--muted)]">
+              Orbital suites with floor-to-ceiling Earth views, zero-G spas and a sunrise every 90 minutes.
+            </p>
+            <div className="pointer-events-auto flex gap-3">
+              <Link to="/rooms" className="grad-btn flex h-[52px] items-center rounded-2xl px-6 font-semibold">Explore suites →</Link>
+              <Link to="/bookings" className="glass flex h-[52px] items-center rounded-2xl px-6 font-semibold">Plan a stay</Link>
+            </div>
+            <div className="mt-14 text-xs uppercase tracking-[.2em] text-[var(--muted)]">↓ Scroll to approach the station</div>
+          </div>
         </div>
       </section>
 

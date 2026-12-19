@@ -8,6 +8,9 @@ import Dashboard from './pages/Dashboard';
 import Rooms from './pages/Rooms';
 import Bookings from './pages/Bookings';
 import StudioPage from './studio/StudioPage';
+import { initLenis } from './lib/lenis';
+
+initLenis();
 
 export const router = createBrowserRouter([
   {
