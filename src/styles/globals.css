@@ -107,7 +107,7 @@ h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
 .tour-hover { z-index: 1; }
 
 /* tour spotlight blocks page interaction */
-.tour-blocker { position: fixed; inset: 0; z-index: 900; }
+.tour-blocker { position: fixed; inset: 0; z-index: 0; }
 
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
@@ -124,3 +124,4 @@ h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
 @keyframes guide-breathe { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-3px) scaleY(1.008); } }
 .antenna-glow { animation: antenna-glow 1.6s ease-in-out infinite; }
 @keyframes antenna-glow { 50% { opacity: 0.35; } }
+@keyframes hud-wave { 0%, 100% { height: 3px; } 50% { height: 14px; } }

@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Toasts } from './components/Toasts';
+import { TourController } from './tour/TourController';
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
           <Outlet />
         </main>
       </div>
+      <TourController />
       <Toasts />
     </>
   );

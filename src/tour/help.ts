@@ -1,4 +1,6 @@
-/** Help-button entry point. Replaced by the tour runtime wiring in Task 7. */
+import { useTourRuntime } from './runtimeStore';
+
+/** Help button: starts (or ends) the tour for the current route only. */
 export function onHelp(route: string): void {
-  void route;
+  useTourRuntime.getState().toggleForRoute(route);
 }
