@@ -10,7 +10,7 @@ interface PreviewState {
   word: string | null; key: number; speaking: boolean; gesture: GestureId | null;
   speak(text: string, o: { voiceURI?: string; avatarId: AvatarId; rate?: number }): void;
   stop(): void;
-  flashGesture(g: GestureId): void;
+  flashGesture(g: GestureId | null): void;
 }
 
 /** Studio-only speech preview that drives the hero avatar's lip-sync. */
